@@ -21,7 +21,7 @@ function ok(data, delay = DELAY) {
 module.exports = {
   /* ---------------- 首页 ---------------- */
   getHome() {
-    return ok(db.HOME);
+    return ok(Object.assign({}, db.HOME, { industryNews: require('./industry-news') }));
   },
 
   getPonds() {

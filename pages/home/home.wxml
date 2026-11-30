@@ -79,6 +79,16 @@
         />
       </view>
 
+      <view class="card">
+        <view class="t1">行业动态</view>
+        <view class="t3" style="margin-top:6px;">官方资讯 · 点击复制原文链接，在浏览器阅读</view>
+        <view wx:for="{{vm.industryNews}}" wx:key="id" data-id="{{item.id}}" bindtap="copyNewsLink" style="padding:14px 0;border-bottom:1px solid #eee;">
+          <view class="t2">{{item.title}}</view>
+          <view class="t3" style="margin-top:6px;">{{item.publishedAt}} · {{item.source}}</view>
+        </view>
+        <view wx:if="{{!vm.industryNews.length}}" class="t3">暂无行业动态</view>
+      </view>
+
       <view class="mt16">
         <view class="btn primary lg" bindtap="goCapture">📷 拍照诊断</view>
       </view>
