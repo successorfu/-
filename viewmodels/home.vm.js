@@ -20,6 +20,8 @@ function buildHomeVM(raw, ui = {}) {
     metricValue: ui.daysLeft != null ? ui.daysLeft : raw.metric.value,
     metricLabel: raw.metric.label,
 
+    industryNews: raw.industryNews ? raw.industryNews.items : [],
+
     // 待办
     todos: raw.todos.map((t) => ({
       id: t.id,

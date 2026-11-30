@@ -41,6 +41,11 @@ Page({
     wx.navigateTo({ url: '/pages/diagnose/diagnose' });
   },
 
+  copyNewsLink(e) {
+    const item = this.data.vm.industryNews.find((news) => news.id === e.currentTarget.dataset.id);
+    if (item) wx.setClipboardData({ data: item.url });
+  },
+
   goPrototype() {
     wx.navigateTo({ url: '/pages/index/index' });
   }
